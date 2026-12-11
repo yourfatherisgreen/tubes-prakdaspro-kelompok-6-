@@ -247,4 +247,24 @@ void laporanBerdasarkanTanggal(
 
 // SAMPAI SINI
 
+
+// VALIDASI DATA
+
+int validCount(int jumlah, int batas);
+int maxIntValue(void);
+int readLine(const char *prompt, char *buffer, int size);
+int readText(const char *prompt, char *buffer, int size);
+int readInt(const char *prompt, int *value);
+int readMoney(const char *prompt, float *value);
+int validTime(const char *time);
+int validDate(const char *date);
+int validStatus(int status);
+int validMoney(float value);
+int validPassenger(const Penumpang *p);
+int validTrain(const JadwalKereta *k);
+int validTransaction(const Transaksi *t);
+
+
+// SAMPAI SINI
+
 #endif
