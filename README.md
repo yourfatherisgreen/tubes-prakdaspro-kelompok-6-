@@ -60,3 +60,8 @@ Program ini dirancang untuk menyelesaikan masalah pencatatan reservasi tiket ker
 ├── penumpang.txt       # Database teks data penumpang
 ├── kereta.txt          # Database teks jadwal kereta
 └── transaksi.txt       # Database teks riwayat transaksi
+
+## Cara Compile Program
+* `1.` gcc main.c penumpang.c functionKereta.c transaksi.c status.c validation.c -Wall -Wextra -std=c11 -o program.exe
+* `2.` ./program.exe
+---
