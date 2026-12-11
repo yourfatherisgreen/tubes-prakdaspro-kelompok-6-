@@ -1,4 +1,4 @@
-# 🚆 Sistem Pemesanan Tiket Kereta
+# Sistem Pemesanan Tiket Kereta
 
 Aplikasi berbasis konsol (CLI) dalam bahasa C untuk mengelola operasional pemesanan tiket kereta api, mulai dari manajemen data penumpang, jadwal perjalanan, pemilihan kursi, hingga pemrosesan transaksi pembayaran dengan penyimpanan data persisten.
 
@@ -6,7 +6,7 @@ Aplikasi berbasis konsol (CLI) dalam bahasa C untuk mengelola operasional pemesa
 
 ---
 
-## 👥 Anggota Kelompok
+## Anggota Kelompok
 
 | No | Nama Lengkap | NIM |
 | :-: | :--- | :--- |
@@ -19,7 +19,7 @@ Aplikasi berbasis konsol (CLI) dalam bahasa C untuk mengelola operasional pemesa
 
 ---
 
-## 📖 Deskripsi & Fitur Utama
+## Deskripsi & Fitur Utama
 
 Program ini dirancang untuk menyelesaikan masalah pencatatan reservasi tiket kereta secara terstruktur agar data tidak hilang setelah aplikasi ditutup. Seluruh data disimpan dalam file teks berformat *pipe-delimited* (`|`).
 
@@ -33,7 +33,7 @@ Program ini dirancang untuk menyelesaikan masalah pencatatan reservasi tiket ker
 
 ---
 
-## 🔄 Alur Kerja Program
+## Alur Kerja Program
 
 1. **Inisialisasi**: Program otomatis membaca data dari `penumpang.txt`, `kereta.txt`, dan `transaksi.txt` saat dijalankan.
 2. **Menu Utama**:
@@ -47,7 +47,7 @@ Program ini dirancang untuk menyelesaikan masalah pencatatan reservasi tiket ker
 
 ---
 
-## 🗂️ Struktur Proyek
+## Struktur Folder
 
 ```text
 ├── main.c              # Entry point dan navigasi menu utama
