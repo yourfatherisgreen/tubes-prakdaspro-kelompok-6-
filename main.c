@@ -138,7 +138,6 @@ int main() {
                     printf("5. Ubah status transaksi\n");
                     printf("6. Tampilkan transaksi berdasarkan status\n");
                     printf("7. Tampilkan tiket belum dibayar\n");
-                    printf("8. Urutkan transaksi berdasarkan ID\n");
                     printf("0. Kembali\n");
                     printf("Pilih menu: ");
                     fflush(stdout);
@@ -218,10 +217,6 @@ int main() {
                             break;
                         case 7:
                             tampilkanTiketBelumDibayar(t, jumlahTransaksi);
-                            break;
-                        case 8:
-                            sortingTransaksi(t, jumlahTransaksi);
-                            tampilkanTransaksi(t, jumlahTransaksi);
                             break;
                         case 0:
                             break;

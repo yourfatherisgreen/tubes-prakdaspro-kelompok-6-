@@ -1,203 +1,136 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "kereta.h"
 int validCount(int jumlah, int batas) {
     return jumlah >= 0 && jumlah <= batas;
 }
 
 int maxIntValue(void) {
-    return (int)(((unsigned int)-1) >> 1);
+    return 2147483647;
 }
 
 int readLine(const char *prompt, char *buffer, int size) {
-    int c;
-    size_t length;
+    int i;
+    int ch;
 
     printf("%s", prompt);
     if (fgets(buffer, size, stdin) == NULL) {
         return 0;
     }
 
-    length = 0;
-    while (buffer[length] != '\0' && buffer[length] != '\n') {
-        length++;
-    }
-    if (buffer[length] == '\n') {
-        buffer[length] = '\0';
-    } else if (!feof(stdin)) {
-        while ((c = getchar()) != '\n' && c != EOF) {
+    for (i = 0; i < size && buffer[i] != '\0'; i++) {
+        if (buffer[i] == '\n') {
+            buffer[i] = '\0';
+            return 1;
         }
+    }
+
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+    }
+    if (!feof(stdin)) {
         printf("Input terlalu panjang.\n");
         return -1;
     }
-
     return 1;
 }
 
 int readText(const char *prompt, char *buffer, int size) {
-    int result;
-    int i;
-    int hasNonSpace;
-
     do {
-        result = readLine(prompt, buffer, size);
-        if (result <= 0) {
-            return result;
+        int i;
+        int valid = 0;
+
+        if (readLine(prompt, buffer, size) <= 0) {
+            return 0;
         }
 
-        hasNonSpace = 0;
         for (i = 0; buffer[i] != '\0'; i++) {
             if (buffer[i] != ' ' && buffer[i] != '\t') {
-                hasNonSpace = 1;
+                valid = 1;
             }
             if (buffer[i] == '|') {
-                hasNonSpace = 0;
+                valid = 0;
                 break;
             }
         }
-        if (!hasNonSpace) {
+
+        if (valid) {
+            return 1;
+        }
+
+        if (valid == 0) {
             printf("Input tidak boleh kosong atau mengandung '|'.\n");
         }
-    } while (!hasNonSpace);
-
-    return 1;
+    } while (1);
 }
 
 int readInt(const char *prompt, int *value) {
     char buffer[64];
-    int result;
-    int i = 0;
-    int negative = 0;
-    int hasDigit = 0;
-    unsigned int parsed = 0;
-    unsigned int limit;
-    unsigned int maxValue = (unsigned int)maxIntValue();
+    char *akhir;
+    long hasil;
+    int ch;
 
-    do {
-        result = readLine(prompt, buffer, sizeof(buffer));
-        if (result == 0) {
-            return 0;
-        }
-        if (result < 0) {
+    while (1) {
+        printf("%s", prompt);
+        if (scanf("%63s", buffer) != 1) {
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            printf("Input harus berupa bilangan bulat positif.\n");
             continue;
         }
 
-        while (buffer[i] == ' ' || buffer[i] == '\t') {
-            i++;
-        }
-        if (buffer[i] == '+' || buffer[i] == '-') {
-            negative = buffer[i] == '-';
-            i++;
-        }
-        limit = negative ? maxValue + 1U : maxValue;
+        while ((ch = getchar()) != '\n' && ch != EOF);
 
-        for (; buffer[i] != '\0' && buffer[i] != ' ' && buffer[i] != '\t'; i++) {
-            unsigned int digit;
-            if (buffer[i] < '0' || buffer[i] > '9') {
-                break;
-            }
-            digit = (unsigned int)(buffer[i] - '0');
-            if (parsed > (limit - digit) / 10U) {
-                break;
-            }
-            parsed = parsed * 10U + digit;
-            hasDigit = 1;
-        }
-        while (buffer[i] == ' ' || buffer[i] == '\t') {
-            i++;
-        }
-
-        if (hasDigit && buffer[i] == '\0') {
-            if (negative) {
-                *value = parsed == maxValue + 1U
-                    ? -maxIntValue() - 1
-                    : -(int)parsed;
-            } else {
-                *value = (int)parsed;
-            }
+        hasil = strtol(buffer, &akhir, 10);
+        if (*akhir == '\0' && hasil > 0 && hasil <= 2147483647L) {
+            *value = (int)hasil;
             return 1;
         }
-
-        printf("Input harus berupa bilangan bulat yang valid.\n");
-        i = 0;
-        negative = 0;
-        hasDigit = 0;
-        parsed = 0;
-    } while (1);
+        printf("Input harus berupa bilangan bulat positif.\n");
+    }
 }
 
 int readMoney(const char *prompt, float *value) {
     char buffer[64];
-    int result;
-    int i;
-    int negative;
-    int hasDigit;
-    int decimalPoint;
-    double parsed;
-    double fractionScale;
+    char *akhir;
+    float hasil;
+    int ch;
 
-    do {
-        result = readLine(prompt, buffer, sizeof(buffer));
-        if (result == 0) {
-            return 0;
-        }
-        if (result < 0) {
+    while (1) {
+        printf("%s", prompt);
+        if (scanf("%63s", buffer) != 1) {
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            printf("Input harus berupa angka antara 0 dan 1000000000.\n");
             continue;
         }
 
-        i = 0;
-        negative = 0;
-        hasDigit = 0;
-        decimalPoint = 0;
-        parsed = 0.0;
-        fractionScale = 0.1;
+        while ((ch = getchar()) != '\n' && ch != EOF);
 
-        while (buffer[i] == ' ' || buffer[i] == '\t') {
-            i++;
-        }
-        if (buffer[i] == '+' || buffer[i] == '-') {
-            negative = buffer[i] == '-';
-            i++;
-        }
-        for (; buffer[i] != '\0' && buffer[i] != ' ' && buffer[i] != '\t'; i++) {
-            if (buffer[i] == '.' && !decimalPoint) {
-                decimalPoint = 1;
-            } else if (buffer[i] >= '0' && buffer[i] <= '9') {
-                int digit = buffer[i] - '0';
-                hasDigit = 1;
-                if (decimalPoint) {
-                    parsed += digit * fractionScale;
-                    fractionScale *= 0.1;
-                } else {
-                    parsed = parsed * 10.0 + digit;
-                }
-                if (parsed > 1000000000.0) {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        while (buffer[i] == ' ' || buffer[i] == '\t') {
-            i++;
-        }
-
-        if (hasDigit && buffer[i] == '\0' && parsed <= 1000000000.0) {
-            *value = (float)(negative ? -parsed : parsed);
+        hasil = strtof(buffer, &akhir);
+        if (*akhir == '\0' && hasil >= 0.0f &&
+            hasil <= 1000000000.0f && hasil == hasil) {
+            *value = hasil;
             return 1;
         }
-        printf("Input harus berupa angka antara -1000000000 dan 1000000000.\n");
-    } while (1);
+        printf("Input harus berupa angka antara 0 dan 1000000000.\n");
+    }
 }
 
 int validTime(const char *time) {
-    return time != NULL &&
-           time[0] >= '0' && time[0] <= '2' &&
-           time[1] >= '0' && time[1] <= '9' &&
-           time[2] == ':' &&
-           time[3] >= '0' && time[3] <= '5' &&
-           time[4] >= '0' && time[4] <= '9' &&
-           time[5] == '\0' &&
-           ((time[0] - '0') * 10 + time[1] - '0') <= 23;
+    int jam;
+    int menit;
+
+    if (time == NULL || time[2] != ':' || time[5] != '\0') {
+        return 0;
+    }
+    if (time[0] < '0' || time[0] > '9' ||
+        time[1] < '0' || time[1] > '9' ||
+        time[3] < '0' || time[3] > '5' ||
+        time[4] < '0' || time[4] > '9') {
+        return 0;
+    }
+
+    jam = (time[0] - '0') * 10 + (time[1] - '0');
+    menit = (time[3] - '0') * 10 + (time[4] - '0');
+    return jam <= 23 && menit <= 59;
 }
 
 int validDate(const char *date) {
@@ -206,13 +139,16 @@ int validDate(const char *date) {
     int year;
     int daysInMonth;
 
-    if (date == NULL || date[0] < '0' || date[0] > '9' ||
-        date[1] < '0' || date[1] > '9' || date[2] != '-' ||
-        date[3] < '0' || date[3] > '9' || date[4] < '0' ||
-        date[4] > '9' || date[5] != '-' ||
-        date[6] < '0' || date[6] > '9' || date[7] < '0' ||
-        date[7] > '9' || date[8] < '0' || date[8] > '9' ||
-        date[9] < '0' || date[9] > '9' || date[10] != '\0') {
+    if (date == NULL || date[10] != '\0') {
+        return 0;
+    }
+    if (date[2] != '-' || date[5] != '-') {
+        return 0;
+    }
+    if (date[0] < '0' || date[0] > '9' || date[1] < '0' || date[1] > '9' ||
+        date[3] < '0' || date[3] > '9' || date[4] < '0' || date[4] > '9' ||
+        date[6] < '0' || date[6] > '9' || date[7] < '0' || date[7] > '9' ||
+        date[8] < '0' || date[8] > '9' || date[9] < '0' || date[9] > '9') {
         return 0;
     }
 

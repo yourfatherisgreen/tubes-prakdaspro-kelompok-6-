@@ -13,8 +13,7 @@ void tambahPenumpang(Penumpang *p, int *jumlah) {
     }
 
     int idBaru;
-    if (!readInt("Masukkan ID Penumpang : ", &idBaru) || idBaru <= 0) {
-        printf("ID penumpang harus berupa bilangan positif.\n");
+    if (!readInt("Masukkan ID Penumpang : ", &idBaru)) {
         return;
     }
 

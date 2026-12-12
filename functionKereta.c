@@ -13,8 +13,7 @@ void tambahKereta(JadwalKereta *k, int *jumlah) {
         printf("Data kereta sudah penuh!\n");
         return;
     }
-    if (!readInt("Masukkan ID Kereta             : ", &idBaru) || idBaru <= 0) {
-        printf("ID kereta harus berupa bilangan positif.\n");
+    if (!readInt("Masukkan ID Kereta             : ", &idBaru)) {
         return;
     }
     if (cariKereta(k, *jumlah, idBaru) != -1) {
@@ -46,9 +45,7 @@ void tambahKereta(JadwalKereta *k, int *jumlah) {
             printf("Harga tiket harus antara 0 dan 1000000000.\n");
         }
     } while (!validMoney(baru.hargaTiket));
-    if (!readInt("Masukkan Kapasitas              : ", &baru.kapasitas) ||
-        baru.kapasitas <= 0) {
-        printf("Kapasitas harus berupa bilangan positif.\n");
+    if (!readInt("Masukkan Kapasitas              : ", &baru.kapasitas)) {
         return;
     }
     k[*jumlah] = baru;
@@ -122,9 +119,7 @@ void ubahKereta(JadwalKereta k[], int jumlah, int idKereta) {
             printf("Harga tiket harus antara 0 dan 1000000000.\n");
         }
     } while (!validMoney(baru.hargaTiket));
-    if (!readInt("Masukkan Kapasitas Baru         : ", &baru.kapasitas) ||
-        baru.kapasitas <= 0) {
-        printf("Kapasitas harus berupa bilangan positif.\n");
+    if (!readInt("Masukkan Kapasitas Baru         : ", &baru.kapasitas)) {
         return;
     }
     k[idx] = baru;

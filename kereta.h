@@ -198,11 +198,8 @@ void tampilkanBerdasarkanStatus(
     int status
 );
 
-// Mengurutkan transaksi berdasarkan ID
-void sortingTransaksi(Transaksi t[], int jumlah);
-
 // Mencari transaksi berdasarkan ID
-int searchingTransaksi(
+int cariTransaksi(
     Transaksi t[],
     int jumlah,
     int idTransaksi
